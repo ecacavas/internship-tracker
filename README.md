@@ -234,6 +234,7 @@ The following features were tested:
 | Automatic Render redeployment | Passed |
 | Scheduled daily workflow execution | Pending verification |
 | Additional outside user testing | Completed (14 participants) |
+
 Outside user testing was completed on December 1, 2026, with 14 participants through Google Forms.
 
 - Average ease of navigation: 4.36/5
