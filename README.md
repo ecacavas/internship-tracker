@@ -1,167 +1,167 @@
 # Internship Tracker
 
-A Python and Streamlit application that helps students discover internship opportunities and organize their applications in one place.
+## Overview
 
-Internship Tracker provides a searchable collection of internship listings and allows users to save opportunities, track application progress, and record their next steps.
+Internship Tracker is a web application developed for our COMP 150 group project at Loyola University Chicago. The application helps students find internships, organize their applications, and keep track of their progress in one place.
+
+The application currently contains 130 internship listings from a November 10, 2026 data snapshot.
 
 ## Features
 
-- **Browse internships:** Explore a collection of 130 internship listings from the November 10, 2026 data snapshot.
-- **Search opportunities:** Search listings by company or job role.
-- **Filter listings:** Narrow opportunities using the pay filter.
-- **View listing details:** Review internship information and follow links to employer websites.
-- **Save applications:** Keep track of internships you are interested in.
-- **Track application progress:** Organize saved opportunities using the following statuses:
-  - Interested
-  - Applied
-  - Interviewing
-  - Closed
-- **Record next steps:** Add notes about what you need to do next for each application.
-- **Secure user accounts:** Use Supabase Authentication to sign in and access your own saved application records.
+- Browse internship opportunities.
+- Search by company or job title.
+- Filter internships that provide pay information.
+- View internship details and employer links.
+- Sign into a personal account.
+- Save internships to an application tracker.
+- Update application statuses.
+- Add notes about next steps.
+- Remove saved internships.
+- Access previously saved applications after signing back in.
 
-## Technology
+## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Application programming language |
-| Streamlit | User interface |
-| Supabase | Authentication and database storage |
-| SQL | Database schema and row-level security |
-| CSV | Internship listing data |
+- Python
+- Streamlit
+- Supabase
+- SQL
+- CSV
+- GitHub
+
+## Installation and Local Setup
+
+### 1. Install Python
+
+Python 3.10 or newer is required.
+
+Download Python at https://www.python.org/downloads/.
+
+### 2. Download the project
+
+Clone the GitHub repository or download the project as a ZIP file and extract it.
+
+Open Terminal and navigate to the project folder.
+
+### 3. Install dependencies
+
+Run:
+
+`python3 -m pip install -r requirements.txt`
+
+### 4. Configure Supabase
+
+Obtain the Supabase project URL and public anon key from the project team.
+
+Create a folder called `.streamlit` inside the project directory.
+
+Inside that folder, create a file named `secrets.toml` containing:
+
+```toml
+SUPABASE_URL = "YOUR_PROJECT_URL"
+SUPABASE_ANON_KEY = "YOUR_ANON_KEY"
+```
+
+Do not upload this configuration file or account passwords to GitHub.
+
+Supabase configuration is optional for browsing internships but required for account authentication and saved applications.
+
+### 5. Run the application
+
+Run:
+
+`python3 -m streamlit run app.py`
+
+The application should open in your browser at:
+
+http://localhost:8501
+
+### 6. Sign into an account
+
+Test accounts are created by the project team through Supabase Authentication.
+
+For pilot testing, accounts can be created directly with an email address, password, and automatic email confirmation. This avoids requiring a separate password recovery page.
 
 ## Project Structure
 
-```text
-internship-tracker/
-├── app.py
-├── storage.py
-├── schema.sql
-├── internships.csv
-├── extract.py
-├── requirements.txt
-├── README.md
-├── .streamlit/
-│   └── secrets.toml.example
-└── Data_in_Hand_COMP_150.ipynb
-```
+| File | Purpose |
+|---|---|
+| app.py | Main application interface |
+| storage.py | Supabase authentication and database communication |
+| schema.sql | Database structure and security policies |
+| internships.csv | Internship listing data |
+| extract.py | Extracts internship data from the notebook |
+| requirements.txt | Required Python packages |
+| README.md | Project documentation and instructions |
 
-## Getting Started
+## Application Screenshots
 
-### Requirements
+### Browse Internships
 
-- Python 3.10 or newer
-- Git
-- A Supabase account
-- A local copy of this repository
+Screenshot to be added.
 
-### 1. Clone the repository
+### Internship Details
 
-```bash
-git clone https://github.com/ecacavas/internship-tracker.git
-cd internship-tracker
-```
+Screenshot to be added.
 
-### 2. Install dependencies
+### My Applications
 
-```bash
-python -m pip install -r requirements.txt
-```
+Screenshot to be added.
 
-### 3. Configure Supabase
+## Testing
 
-1. Create a project in the [Supabase Dashboard](https://supabase.com/dashboard).
-2. Open the SQL Editor and run the contents of `schema.sql`.
-3. Locate your project's URL and publishable/anonymous key in the Supabase project settings.
-4. Create your own authentication account through Supabase.
-5. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`.
-6. Add your own Supabase project URL and publishable/anonymous key to the secrets file.
+Local application testing was completed successfully on December 1, 2026.
 
-**Important:** Never commit passwords, private credentials, or Supabase service-role keys to GitHub.
+The following features were tested:
 
-### 4. Run the application
+- Application installation and startup
+- Loading internship listings
+- Supabase authentication
+- Saving internships
+- Viewing saved applications
+- Updating application statuses
+- Adding next-step notes
+- Saving information between login sessions
+- Removing saved applications
 
-```bash
-python -m streamlit run app.py
-```
+Additional outside user testing and feedback will help identify improvements to the application.
 
-Streamlit will provide a local URL where you can open the application in your browser.
+## Data Source
 
-## Database and Security
+The internship listings were obtained through the team's supplied notebook using the Open-Tech-Internships-2027 GitHub repository.
 
-The application uses Supabase Authentication for user sign-in and a Supabase database for saved internship applications.
+https://github.com/dreamworkhq/Open-Tech-Internships-2027
 
-The database schema uses Row Level Security (RLS) policies to restrict users to their own application records.
+The current dataset is a historical snapshot. Users should verify internship availability, compensation, and eligibility directly through employer websites.
 
-Saved information includes:
+## Privacy and Security
 
-- Internship listing IDs
-- Application statuses
-- Next-step notes
+Internship Tracker uses Supabase Authentication to manage user accounts. Saved internships, application statuses, and next-step notes are stored in Supabase.
 
-The application does not use the Streamlit filesystem or GitHub repository to store users' saved application data.
+Row-level security policies are designed to restrict users to their own application records.
 
-## Internship Data
+Users can remove saved internships through the application. The project team can administer the database and delete accounts upon request.
 
-The current application uses a historical snapshot containing 130 internship listings dated November 10, 2026.
+Users should avoid entering sensitive personal information into application notes.
 
-The dataset was obtained from the team's supplied internship research notebook and the [Open-Tech-Internships project](https://github.com/dreamworkhq/Open-Tech-Internships-2027).
+## Future Improvements
 
-This is not currently a live listing feed. Internship availability, deadlines, eligibility requirements, and compensation should always be verified on the employer's official website.
-
-Missing compensation information should be treated as unknown, not as unpaid.
-
-## Screenshots
-
-Screenshots of the application will be added here to demonstrate its main features.
-
-Suggested screenshots:
-
-- Main internship browsing page
-- Search and filtering
-- Internship details
-- Saved applications and status tracking
-
-*Screenshots will be added after the final application is tested.*
-
-## Privacy
-
-The application uses Supabase Authentication to manage user accounts. Saved internship records, application statuses, and next-step notes are stored in the project's Supabase database.
-
-Users can remove saved application records through the application. The project team can administer the database and handle account deletion requests.
-
-Please do not include passwords or sensitive personal information in application notes.
-
-Before outside testing begins, the team will provide its contact information and obtain permission from testers. Technical logs may also be processed by the hosting and database providers under their respective privacy policies.
-
-For questions about the project's data handling, contact:
-
-**Project contact:** [Add team contact email]
-
-## Current Development Status
-
-The current hosted edition provides internship browsing and application tracking using Streamlit and Supabase.
-
-The following proposed features require separate development and verification before they can be described as available:
-
+- Automatically updated internship listings
 - Custom internship API
-- Scheduled internship data updates
-- RSS feed for new opportunities
+- RSS feed
 - Email notifications
 - Discord notifications
-- Microsoft Store packaging
-
-This README will be updated as these features are completed and tested.
+- Public application distribution
 
 ## Contributors
 
-This project was developed as part of a COMP 150 group final project.
-
-- Eric Cacavas
-- Vincent Jiang
-- Eric Meth
+- Eric Cacavas: Application development, database integration, and deployment.
+- Vincent Jiang: Internship data service and API development.
+- Eric Meth: Documentation, application testing, user feedback, and notifications.
 
 ## AI Disclosure
 
-AI assistance was used to help generate portions of the hosted-edition source code, database schema, and setup documentation. The project team is responsible for reviewing, testing, understanding, and verifying the final implementation.
+AI tools, including ChatGPT and Codex, were used to assist with application development, debugging, documentation, and installation instructions. The project team is responsible for reviewing and testing the final application.
 
+## License
 
+License to be determined by the project team.
