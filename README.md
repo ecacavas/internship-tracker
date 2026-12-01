@@ -96,16 +96,13 @@ For pilot testing, accounts can be created directly with an email address, passw
 ## Application Screenshots
 
 ### Browse Internships
-
-Screenshot to be added.
+![Browse Internships](browse.png)
 
 ### Internship Details
-
-Screenshot to be added.
+![Internship Details](details.png)
 
 ### My Applications
-
-Screenshot to be added.
+![My Applications](applications.png)
 
 ## Testing
 
