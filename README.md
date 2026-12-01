@@ -140,6 +140,8 @@ Users can remove saved internships through the application. The project team can
 
 Users should avoid entering sensitive personal information into application notes.
 
+For more information, see our [Privacy Notice](PRIVACY.md).
+
 ## Future Improvements
 
 - Automatically updated internship listings
