@@ -1,4 +1,6 @@
 import csv
+import json
+import urllib.request
 from pathlib import Path
 import streamlit as st
 from storage import Store
@@ -8,10 +10,26 @@ ROOT = Path(__file__).resolve().parent
 STATUSES = ["Interested", "Applied", "Interviewing", "Closed"]
 
 
-@st.cache_data
-def listings():
+def original_listings():
     with (ROOT / "internships.csv").open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
+
+@st.cache_data(ttl=3600)
+def listings():
+    try:
+        with urllib.request.urlopen(
+            "https://internship-tracker-api-apbe.onrender.com/internships",
+            timeout=90
+        ) as response:
+            rows = json.load(response)
+        required = {"id", "company", "role", "url", "location", "pay"}
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("Empty or invalid API response")
+        if not all(isinstance(r, dict) and required.issubset(r) for r in rows):
+            raise ValueError("Invalid internship fields")
+        return rows, True
+    except Exception:
+        return original_listings(), False
 
 
 def show_details(listing_id):
@@ -20,7 +38,7 @@ def show_details(listing_id):
 
 
 st.title("Internship Tracker")
-st.caption("November 10, 2026 snapshot • Verify current availability on the employer website.")
+st.caption("Internship listings • Verify current availability on the employer website.")
 try:
     url = st.secrets.get("SUPABASE_URL")
     key = st.secrets.get("SUPABASE_ANON_KEY")
@@ -58,8 +76,14 @@ with st.sidebar:
     st.caption("Email and account credentials are handled by Supabase Auth. The team can administer the database. Avoid sensitive information in notes. Ask the team to delete your account and records when finished.")
     st.link_button("Data source", "https://github.com/dreamworkhq/Open-Tech-Internships-2027/blob/main/BUSINESS.md")
 
-rows = listings()
-by_id = {row["id"]: row for row in rows}
+rows, api_connected = listings()
+by_id = {row["id"]: row for row in original_listings()}
+by_id.update({row["id"]: row for row in rows})
+
+if api_connected:
+    st.caption("Connected to Internship Tracker API")
+else:
+    st.warning("API unavailable. Showing backup listings.")
 view = st.radio("View", ["Browse internships", "Listing details", "My applications"],
                 key="view", horizontal=True)
 
