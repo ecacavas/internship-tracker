@@ -33,3 +33,7 @@ jobs:
             git commit -m "Automatically update internship listings"
             git push
           fi
+      - name: Redeploy Render API
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK"
