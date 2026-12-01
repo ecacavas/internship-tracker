@@ -276,8 +276,7 @@ For more information, see our [Privacy Notice](PRIVACY.md).
 - Free cloud hosting services may experience startup delays or temporary interruptions.
 - Scheduled GitHub Actions workflows may experience delays.
 - Internship listings may be removed from the source dataset.
-- Email and Discord notifications are not currently implemented.
-- Additional outside user testing is still needed.
+- Email notifications are not currently implemented.
 
 ## Future Improvements
 
