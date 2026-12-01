@@ -1,5 +1,9 @@
 # Internship Tracker
+## Live Application
 
+[Launch Internship Tracker](https://internship-tracker-nrmw996huwvwpdvxrzuzwb.streamlit.app/)
+
+Browse the latest internship opportunities, search and filter listings, and track your applications online.
 ## Overview
 
 Internship Tracker is a web application developed for our COMP 150 group project at Loyola University Chicago. The application helps students find internships, organize their applications, and keep track of their progress in one place.
