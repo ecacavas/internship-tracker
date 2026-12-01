@@ -285,8 +285,8 @@ For more information, see our [Privacy Notice](PRIVACY.md).
 ## Contributors
 
 - Eric Cacavas: Application development, database integration, and deployment.
-- Vincent Jiang: Internship data service and API development.
-- Eric Meth: Documentation, application testing, user feedback, data service development, API integration, automated data updates, and notification development.
+- Vincent Jiang: Internship data service API development and API integration. 
+- Eric Meth: Documentation, application testing, user feedback, data service development, automated data updates.
 
 ## AI Disclosure
 
