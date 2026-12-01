@@ -290,7 +290,7 @@ For more information, see our [Privacy Notice](PRIVACY.md).
 
 ## Contributors
 
-- Eric Cacavas: Application development, database integration, and deployment.
+- Eric Cacavas: Application development, database integration, deployment and notifications. 
 - Vincent Jiang: Internship data service API development and API integration. 
 - Eric Meth: Documentation, application testing, user feedback, data service development, automated data updates.
 
