@@ -4,6 +4,7 @@ import urllib.request
 from pathlib import Path
 import streamlit as st
 from storage import Store
+from notifications import send_email, send_discord
 
 st.set_page_config(page_title="Internship Tracker", page_icon="📋", layout="centered")
 ROOT = Path(__file__).resolve().parent
@@ -74,6 +75,7 @@ with st.sidebar:
         st.caption("For this class pilot, the project team creates test accounts.")
     st.caption("Saved applications are stored in Supabase under your account.")
     st.caption("Email and account credentials are handled by Supabase Auth. The team can administer the database. Avoid sensitive information in notes. Ask the team to delete your account and records when finished.")
+    st.link_button("Privacy notice", "https://github.com/ecacavas/internship-tracker/blob/main/PRIVACY.md")
     st.link_button("Data source", "https://github.com/dreamworkhq/Open-Tech-Internships-2027/blob/main/BUSINESS.md")
 
 rows, api_connected = listings()
@@ -148,6 +150,24 @@ try:
                     if update:
                         store.save(auth["access_token"], auth["user"]["id"], row["id"], status, step)
                         st.success("Changes saved.")
+                    with st.expander("Send a reminder"):
+                        st.caption("Send the role and company to your account email or the shared project Discord channel.")
+                        mail = st.secrets.get("smtp")
+                        webhook = st.secrets.get("DISCORD_WEBHOOK_URL")
+                        if not mail and not webhook:
+                            st.info("The project team has not configured reminder delivery yet.")
+                        email_clicked = st.button("Email me this role", key=f"mail_{row['id']}", disabled=not mail)
+                        discord_clicked = st.button("Post role to team Discord", key=f"discord_{row['id']}", disabled=not webhook)
+                        if email_clicked or discord_clicked:
+                            try:
+                                if email_clicked:
+                                    send_email(mail, auth["user"]["email"], row)
+                                    st.success("Email accepted by the mail server.")
+                                else:
+                                    send_discord(webhook, row)
+                                    st.success("Posted to the team Discord channel.")
+                            except Exception:
+                                st.error("Delivery could not be confirmed. Check the destination and ask the team to check notification settings.")
                     if st.button("Remove from tracker", key=f"remove_{row['id']}"):
                         store.delete(auth["access_token"], row["id"])
                         st.rerun()
