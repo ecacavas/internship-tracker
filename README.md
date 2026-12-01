@@ -32,6 +32,9 @@ The application uses a custom API and an automated data collection system config
 - Automatically redeploy the API after the data update workflow.
 - Access internship listings through a public RSS feed.
 - Access the application from a web browser without installing software.
+- Receive internship notifications through email.
+- Receive internship notifications through Discord.
+- Receive internship notifications through Slack.
 
 ## Technologies Used
 
@@ -47,6 +50,9 @@ The application uses a custom API and an automated data collection system config
 - GitHub Actions
 - REST API
 - RSS and XML
+- Email notifications
+- Discord
+- Slack
 
 ## Custom Internship API
 
@@ -96,6 +102,38 @@ The automated process follows these steps:
 The workflow can also be triggered manually through the GitHub Actions dashboard.
 
 Manual workflow execution and automatic Render redeployment were successfully tested on December 1, 2026. Verification of the first scheduled daily run is pending.
+
+
+## Notification System
+
+Internship Tracker includes a notification system that allows users to stay informed about internship opportunities without constantly checking the application.
+
+The notification system supports three communication platforms:
+
+| Platform | Purpose | Status |
+|---|---|---|
+| Email | Delivers internship alerts through email | Working |
+| Discord | Delivers internship alerts to a Discord channel | Working |
+| Slack | Delivers internship alerts to a Slack channel | Working |
+
+All three notification methods were successfully implemented and tested on December 1, 2026.
+
+The notification system makes internship opportunities more accessible by allowing users to receive updates through multiple communication platforms.
+
+### Notification Screenshots
+
+#### Email Notifications
+
+![Email Notifications](email-notifications.png)
+
+#### Discord Notifications
+
+![Discord Notifications](discord-notifications.png)
+
+#### Slack Notifications
+
+![Slack Notifications](slack-notifications.png)
+
 
 ## System Architecture
 
@@ -280,8 +318,6 @@ For more information, see our [Privacy Notice](PRIVACY.md).
 
 ## Future Improvements
 
-- Email notifications for newly discovered internships.
-- Discord notifications for internship opportunities.
 - Additional search and filtering options.
 - Improved internship data archiving.
 - Additional user feedback and usability improvements.
@@ -290,7 +326,7 @@ For more information, see our [Privacy Notice](PRIVACY.md).
 
 ## Contributors
 
-- Eric Cacavas: Application development, database integration, deployment and notifications. 
+- Eric Cacavas: Application development, database integration, deployment and notification integration. 
 - Vincent Jiang: Internship data service API development and API integration. 
 - Eric Meth: Documentation, application testing, user feedback, data service development, automated data updates.
 
