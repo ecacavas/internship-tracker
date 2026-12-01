@@ -233,9 +233,15 @@ The following features were tested:
 | Manual GitHub Actions workflow execution | Passed |
 | Automatic Render redeployment | Passed |
 | Scheduled daily workflow execution | Pending verification |
-| Additional outside user testing | Pending |
+| Additional outside user testing | Completed (14 participants) |
+Outside user testing was completed on December 1, 2026, with 14 participants through Google Forms.
 
-Additional outside user testing and feedback will help identify improvements to the application.
+- Average ease of navigation: 4.36/5
+- Average application usefulness: 4.57/5
+- 92.9% reported that all tested features worked properly.
+- 78.6% would use the application in the future.
+
+For detailed testing results, participant feedback, and recommended improvements, see our [Testing Report](TESTING.md).
 
 ## Data Source
 
