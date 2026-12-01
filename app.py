@@ -4,7 +4,7 @@ import urllib.request
 from pathlib import Path
 import streamlit as st
 from storage import Store
-from notifications import send_email, send_discord
+from notifications import send_email, send_discord, send_slack
 
 st.set_page_config(page_title="Internship Tracker", page_icon="📋", layout="centered")
 ROOT = Path(__file__).resolve().parent
@@ -151,21 +151,26 @@ try:
                         store.save(auth["access_token"], auth["user"]["id"], row["id"], status, step)
                         st.success("Changes saved.")
                     with st.expander("Send a reminder"):
-                        st.caption("Send the role and company to your account email or the shared project Discord channel.")
+                        st.caption("Send the role and company to your account email or a shared project channel (Discord or Slack).")
                         mail = st.secrets.get("smtp")
                         webhook = st.secrets.get("DISCORD_WEBHOOK_URL")
-                        if not mail and not webhook:
+                        slack = st.secrets.get("SLACK_WEBHOOK_URL")
+                        if not mail and not webhook and not slack:
                             st.info("The project team has not configured reminder delivery yet.")
                         email_clicked = st.button("Email me this role", key=f"mail_{row['id']}", disabled=not mail)
                         discord_clicked = st.button("Post role to team Discord", key=f"discord_{row['id']}", disabled=not webhook)
-                        if email_clicked or discord_clicked:
+                        slack_clicked = st.button("Post role to team Slack", key=f"slack_{row['id']}", disabled=not slack)
+                        if email_clicked or discord_clicked or slack_clicked:
                             try:
                                 if email_clicked:
                                     send_email(mail, auth["user"]["email"], row)
                                     st.success("Email accepted by the mail server.")
-                                else:
+                                elif discord_clicked:
                                     send_discord(webhook, row)
                                     st.success("Posted to the team Discord channel.")
+                                else:
+                                    send_slack(slack, row)
+                                    st.success("Posted to the team Slack channel.")
                             except Exception:
                                 st.error("Delivery could not be confirmed. Check the destination and ask the team to check notification settings.")
                     if st.button("Remove from tracker", key=f"remove_{row['id']}"):

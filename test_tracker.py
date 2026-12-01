@@ -1,12 +1,23 @@
 import unittest
 from unittest.mock import patch
 
-from notifications import send_discord, send_email
+from notifications import send_discord, send_email, send_slack
 
 ROLE = {"role": "Analyst", "company": "Bank of Montreal"}
 
 
 class NotificationTests(unittest.TestCase):
+    @patch("notifications.requests.post")
+    def test_slack(self, post):
+        url = "https://hooks.slack.com/services/example"
+        post.return_value.status_code = 200
+        post.return_value.text = "ok"
+        send_slack(url, ROLE)
+        self.assertIn("Analyst at Bank of Montreal", post.call_args.kwargs["json"]["text"])
+        post.return_value.status_code = 403
+        with self.assertRaises(RuntimeError):
+            send_slack(url, ROLE)
+
     @patch("notifications.smtplib.SMTP_SSL")
     def test_mail(self, smtp):
         send_email(dict(host="smtp.example.org", username="user", password="test",

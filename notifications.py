@@ -26,3 +26,14 @@ def send_discord(webhook, listing):
     }, timeout=12, allow_redirects=False)
     if response.status_code != 200:
         raise RuntimeError("Discord delivery failed")
+
+
+def send_slack(webhook, listing):
+    url = urlsplit(webhook)
+    if url.scheme != "https" or url.hostname != "hooks.slack.com" or not url.path.startswith("/services/"):
+        raise ValueError("Invalid Slack webhook")
+    text = f"Internship to review: {listing['role']} at {listing['company']}"
+    response = requests.post(webhook, json={"text": text, "mrkdwn": False},
+                             timeout=12, allow_redirects=False)
+    if response.status_code != 200 or response.text.strip() != "ok":
+        raise RuntimeError("Slack delivery failed")
