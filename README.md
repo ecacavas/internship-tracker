@@ -1,14 +1,19 @@
+
 # Internship Tracker
+
 ## Live Application
 
 [Launch Internship Tracker](https://internship-tracker-nrmw996huwvwpdvxrzuzwb.streamlit.app/)
 
 Browse the latest internship opportunities, search and filter listings, and track your applications online.
+
 ## Overview
 
 Internship Tracker is a web application developed for our COMP 150 group project at Loyola University Chicago. The application helps students find internships, organize their applications, and keep track of their progress in one place.
 
-The application currently contains 130 internship listings from a November 10, 2026 data snapshot.
+As of December 1, 2026, the application contains 487 unique internship listings, an increase from the original 130 listings.
+
+The application uses a custom API and an automated data collection system configured to update internship listings daily. The application, API, database, and automated workflows are hosted in the cloud and do not require a local computer to remain running.
 
 ## Features
 
@@ -22,17 +27,94 @@ The application currently contains 130 internship listings from a November 10, 2
 - Add notes about next steps.
 - Remove saved internships.
 - Access previously saved applications after signing back in.
+- Retrieve internship listings through a custom API.
+- Automatically collect updated internship data daily.
+- Automatically redeploy the API after the data update workflow.
+- Access internship listings through a public RSS feed.
+- Access the application from a web browser without installing software.
 
 ## Technologies Used
 
 - Python
 - Streamlit
+- Streamlit Community Cloud
 - Supabase
 - SQL
 - CSV
+- FastAPI
+- Render
 - GitHub
+- GitHub Actions
+- REST API
+- RSS and XML
+
+## Custom Internship API
+
+The project includes a publicly hosted REST API developed using FastAPI and deployed through Render.
+
+[Access the Internship API](https://internship-tracker-api-apbe.onrender.com/)
+
+The Streamlit application connects to this API to retrieve updated internship listings.
+
+### API Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `/` | API homepage |
+| `/internships` | Returns internship listings |
+| `/internships/search?q=keyword` | Searches internship listings |
+| `/stats` | Returns internship dataset statistics |
+| `/rss` | Returns internship listings as an RSS feed |
+| `/docs` | Interactive API documentation |
+
+### Direct Links
+
+- [All Internship Listings](https://internship-tracker-api-apbe.onrender.com/internships)
+- [Internship Statistics](https://internship-tracker-api-apbe.onrender.com/stats)
+- [API Documentation](https://internship-tracker-api-apbe.onrender.com/docs)
+- [RSS Feed](https://internship-tracker-api-apbe.onrender.com/rss)
+
+The API is publicly accessible and does not require an account to retrieve internship listings.
+
+## Automatic Data Updates
+
+The project uses GitHub Actions to automate internship data collection.
+
+The workflow is scheduled to run daily at 14:00 UTC, which is 8:00 AM Central Standard Time or 9:00 AM Central Daylight Time.
+
+The automated process follows these steps:
+
+1. GitHub Actions starts the scheduled workflow.
+2. The Python data collection script retrieves internship listings from the source repository.
+3. Internship information is extracted and organized.
+4. Duplicate internship listings are removed.
+5. The updated dataset is saved as a CSV file.
+6. Dataset changes are committed to the GitHub repository.
+7. A secure deployment hook requests a new Render deployment.
+8. The Streamlit application retrieves internship listings from the hosted API.
+
+The workflow can also be triggered manually through the GitHub Actions dashboard.
+
+Manual workflow execution and automatic Render redeployment were successfully tested on December 1, 2026. Verification of the first scheduled daily run is pending.
+
+## System Architecture
+
+| Component | Platform | Purpose |
+|---|---|---|
+| Web application | Streamlit Community Cloud | User interface |
+| Internship API | Render | Provides internship data |
+| Authentication | Supabase | Manages user accounts |
+| Database | Supabase | Stores saved applications, statuses, and notes |
+| Data collection | Python | Retrieves and processes internship listings |
+| Automation | GitHub Actions | Runs daily updates and requests API redeployment |
+| Source code | GitHub | Stores project files and version history |
+| RSS feed | FastAPI and Render | Provides internship listings through RSS |
+
+All major application components are hosted in the cloud.
 
 ## Installation and Local Setup
+
+The public application does not require installation. The following instructions are intended for developers who want to run the application locally.
 
 ### 1. Install Python
 
@@ -40,17 +122,24 @@ Python 3.10 or newer is required.
 
 Download Python at https://www.python.org/downloads/.
 
-### 2. Download the project
+### 2. Download the Project
 
-Clone the GitHub repository or download the project as a ZIP file and extract it.
+Clone the GitHub repository:
 
-Open Terminal and navigate to the project folder.
+```bash
+git clone https://github.com/ecacavas/internship-tracker.git
+cd internship-tracker
+```
 
-### 3. Install dependencies
+Alternatively, download the project as a ZIP file and extract it.
+
+### 3. Install Dependencies
 
 Run:
 
-`python3 -m pip install -r requirements.txt`
+```bash
+python3 -m pip install -r requirements.txt
+```
 
 ### 4. Configure Supabase
 
@@ -65,74 +154,100 @@ SUPABASE_URL = "YOUR_PROJECT_URL"
 SUPABASE_ANON_KEY = "YOUR_ANON_KEY"
 ```
 
-Do not upload this configuration file or account passwords to GitHub.
+Do not upload this configuration file, private deployment hooks, or account passwords to GitHub.
 
 Supabase configuration is optional for browsing internships but required for account authentication and saved applications.
 
-### 5. Run the application
+### 5. Run the Application
 
 Run:
 
-`python3 -m streamlit run app.py`
+```bash
+python3 -m streamlit run app.py
+```
 
 The application should open in your browser at:
 
 http://localhost:8501
 
-### 6. Sign into an account
+### 6. Sign Into an Account
 
 Test accounts are created by the project team through Supabase Authentication.
 
-For pilot testing, accounts can be created directly with an email address, password, and automatic email confirmation. This avoids requiring a separate password recovery page.
+For pilot testing, accounts can be created directly with an email address, password, and automatic email confirmation.
 
 ## Project Structure
 
 | File | Purpose |
 |---|---|
-| app.py | Main application interface |
-| storage.py | Supabase authentication and database communication |
-| schema.sql | Database structure and security policies |
-| internships.csv | Internship listing data |
-| extract.py | Extracts internship data from the notebook |
-| requirements.txt | Required Python packages |
-| README.md | Project documentation and instructions |
+| `app.py` | Main application interface and API integration |
+| `storage.py` | Supabase authentication and database communication |
+| `schema.sql` | Database structure and security policies |
+| `internships.csv` | Original internship listing dataset |
+| `extract.py` | Extracts internship data from the notebook |
+| `requirements.txt` | Required application dependencies |
+| `data-service/update_data.py` | Automated internship data collection script |
+| `data-service/api.py` | Custom FastAPI internship API and RSS feed |
+| `data-service/updated_internships.csv` | Updated internship listing dataset |
+| `.github/workflows/update.yml` | Automated data update and deployment workflow |
+| `README.md` | Project documentation and instructions |
+| `PRIVACY.md` | Application privacy notice |
+| `LICENSE` | Project license |
 
 ## Application Screenshots
 
 ### Browse Internships
+
 ![Browse Internships](browse.png)
 
 ### Internship Details
+
 ![Internship Details](details.png)
 
 ### My Applications
+
 ![My Applications](applications.png)
 
 ## Testing
 
-Local application testing was completed successfully on December 1, 2026.
+Local and public application testing was completed successfully on December 1, 2026.
 
 The following features were tested:
 
-- Application installation and startup
-- Loading internship listings
-- Supabase authentication
-- Saving internships
-- Viewing saved applications
-- Updating application statuses
-- Adding next-step notes
-- Saving information between login sessions
-- Removing saved applications
+| Test | Result |
+|---|---|
+| Application installation and startup | Passed |
+| Loading internship listings | Passed |
+| Supabase authentication | Passed |
+| Saving internships | Passed |
+| Viewing saved applications | Passed |
+| Updating application statuses | Passed |
+| Adding next-step notes | Passed |
+| Saving information between login sessions | Passed |
+| Removing saved applications | Passed |
+| Automated internship data collection | Passed |
+| Duplicate removal during data collection | Passed |
+| Public API accessibility | Passed |
+| API integration with Streamlit | Passed |
+| Public RSS feed | Passed |
+| Manual GitHub Actions workflow execution | Passed |
+| Automatic Render redeployment | Passed |
+| Scheduled daily workflow execution | Pending verification |
+| Additional outside user testing | Pending |
 
 Additional outside user testing and feedback will help identify improvements to the application.
 
 ## Data Source
 
-The internship listings were obtained through the team's supplied notebook using the Open-Tech-Internships-2027 GitHub repository.
+The original internship listings were obtained through the team's supplied notebook using the Open-Tech-Internships-2027 GitHub repository.
 
 https://github.com/dreamworkhq/Open-Tech-Internships-2027
 
-The current dataset is a historical snapshot. Users should verify internship availability, compensation, and eligibility directly through employer websites.
+The automated data collection system retrieves internship listings from the repository's BUSINESS.md file.
+
+The original dataset contained 130 internship listings. The updated dataset contained 487 unique internship listings as of December 1, 2026.
+
+Internship information is collected from a third-party source. Users should verify internship availability, compensation, and eligibility directly through employer websites.
 
 ## Privacy and Security
 
@@ -142,30 +257,45 @@ Row-level security policies are designed to restrict users to their own applicat
 
 Users can remove saved internships through the application. The project team can administer the database and delete accounts upon request.
 
+Private deployment credentials are stored using GitHub Actions secrets rather than being included in the public source code.
+
 Users should avoid entering sensitive personal information into application notes.
 
 For more information, see our [Privacy Notice](PRIVACY.md).
 
+## Known Limitations
+
+- Internship availability depends on the accuracy of the original data source.
+- Free cloud hosting services may experience startup delays or temporary interruptions.
+- Scheduled GitHub Actions workflows may experience delays.
+- Internship listings may be removed from the source dataset.
+- Email and Discord notifications are not currently implemented.
+- Additional outside user testing is still needed.
+
 ## Future Improvements
 
-- Automatically updated internship listings
-- Custom internship API
-- RSS feed
-- Email notifications
-- Discord notifications
-- Public application distribution
+- Email notifications for newly discovered internships.
+- Discord notifications for internship opportunities.
+- Additional search and filtering options.
+- Improved internship data archiving.
+- Additional user feedback and usability improvements.
+- Expanded internship data sources.
+- Additional public application distribution options.
 
 ## Contributors
 
 - Eric Cacavas: Application development, database integration, and deployment.
 - Vincent Jiang: Internship data service and API development.
-- Eric Meth: Documentation, application testing, user feedback, and notifications.
+- Eric Meth: Documentation, application testing, user feedback, data service development, API integration, automated data updates, and notification development.
 
 ## AI Disclosure
 
-AI tools, including ChatGPT and Codex, were used to assist with application development, debugging, documentation, and installation instructions. The project team is responsible for reviewing and testing the final application.
+AI tools, including ChatGPT and Codex, were used to assist with application development, debugging, API development, automation, documentation, and installation instructions. The project team is responsible for reviewing and testing the final application.
 
 ## License
 
 This project is licensed under the MIT License.
+
 See the [LICENSE](LICENSE) file for details.
+
+Third-party internship data remains subject to its original source's applicable licensing terms.
