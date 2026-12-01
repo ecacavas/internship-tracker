@@ -163,4 +163,5 @@ AI tools, including ChatGPT and Codex, were used to assist with application deve
 
 ## License
 
-License to be determined by the project team.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
