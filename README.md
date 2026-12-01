@@ -164,6 +164,4 @@ This project was developed as part of a COMP 150 group final project.
 
 AI assistance was used to help generate portions of the hosted-edition source code, database schema, and setup documentation. The project team is responsible for reviewing, testing, understanding, and verifying the final implementation.
 
-## License
 
-[Add the license selected by the project team.]
