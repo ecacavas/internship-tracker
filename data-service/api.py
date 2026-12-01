@@ -4,34 +4,16 @@ import csv
 
 app = FastAPI(title="Internship Tracker API")
 
-CSV_FILE = Path(__file__).resolve().parent.parent / "internships.csv"
+ROOT = Path(__file__).resolve().parent
+
+CSV_FILE = ROOT / "updated_internships.csv"
+BACKUP_FILE = ROOT.parent / "internships.csv"
 
 
 def load_internships():
-    with CSV_FILE.open(encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+    path = CSV_FILE if CSV_FILE.exists() else BACKUP_FILE
 
-
-@app.get("/")
-def home():
-    return {"message": "Internship Tracker API is running"}
-
-
-@app.get("/internships")
-def internships():
-    return load_internships()
-
-from fastapi import FastAPI
-from pathlib import Path
-import csv
-
-app = FastAPI(title="Internship Tracker API")
-
-CSV_FILE = Path(__file__).resolve().parent.parent / "internships.csv"
-
-
-def load_internships():
-    with CSV_FILE.open(encoding="utf-8") as file:
+    with path.open(encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
