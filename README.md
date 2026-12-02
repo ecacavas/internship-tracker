@@ -282,6 +282,9 @@ The following features were tested:
 | Public RSS feed | Passed |
 | Manual GitHub Actions workflow execution | Passed |
 | Automatic Render redeployment | Passed |
+| Email notification delivery | Passed |
+| Discord notification delivery | Passed |
+| Slack notification delivery | Passed |
 | Scheduled daily workflow execution | Pending verification |
 | Additional outside user testing | Completed (14 participants) |
 
@@ -326,7 +329,6 @@ For more information, see our [Privacy Notice](PRIVACY.md).
 - Free cloud hosting services may experience startup delays or temporary interruptions.
 - Scheduled GitHub Actions workflows may experience delays.
 - Internship listings may be removed from the source dataset.
-- Email notifications are not currently implemented.
 
 ## Future Improvements
 
