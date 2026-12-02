@@ -120,19 +120,31 @@ All three notification methods were successfully implemented and tested on Decem
 
 The notification system makes internship opportunities more accessible by allowing users to receive updates through multiple communication platforms.
 
+
 ### Notification Screenshots
+
+The following screenshots demonstrate successful notification delivery across all three supported platforms.
 
 #### Email Notifications
 
-![Email Notifications](email-notifications.png)
+<p align="center">
+  <img src="email-notifications-1.png" width="48%">
+  <img src="email-notifications-2.png" width="48%">
+</p>
 
 #### Discord Notifications
 
-![Discord Notifications](discord-notifications.png)
+<p align="center">
+  <img src="discord-notifications-1.png" width="48%">
+  <img src="discord-notifications-2.png" width="48%">
+</p>
 
 #### Slack Notifications
 
-![Slack Notifications](slack-notifications.png)
+<p align="center">
+  <img src="slack-notifications-1.png" width="48%">
+  <img src="slack-notifications-2.png" width="48%">
+</p>
 
 
 ## System Architecture
