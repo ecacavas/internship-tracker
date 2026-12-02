@@ -58,7 +58,7 @@ The application uses a custom API and an automated data collection system config
 
 The project includes a publicly hosted REST API developed using FastAPI and deployed through Render.
 
-[Access the Internship API](https://internship-tracker-api-apbe.onrender.com/)
+[Access the Interactive Internship API](https://internship-tracker-api-apbe.onrender.com/docs)
 
 The Streamlit application connects to this API to retrieve updated internship listings.
 
