@@ -15,7 +15,7 @@ def original_listings():
     with (ROOT / "internships.csv").open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=300)
 def listings():
     try:
         with urllib.request.urlopen(
